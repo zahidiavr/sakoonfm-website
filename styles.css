@@ -175,3 +175,37 @@ body{font-size:18px}
 .card-body h3{font-size:20px;line-height:1.8}
 .card-body p{font-size:16px;line-height:1.95}
 .more{font-size:16px}
+
+/* Brand slogan and section-heading treatment in SAKOON purple */
+.header-inner{min-height:88px;display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.header-slogan{margin-left:auto;color:var(--p);font-family:"Noto Naskh Arabic",serif;font-size:clamp(22px,2.1vw,30px);font-weight:800;white-space:nowrap;line-height:1.35}
+.section-head,.video-heading{border-top:3px solid var(--p);padding-top:12px}
+.section-head h2,.video-heading h2{color:var(--p)!important}
+.video-heading{border-top-color:var(--p)!important}
+.video-heading>a{color:var(--p)!important}
+.kicker{color:var(--p)!important}
+.editorial-section{border-top:1px solid var(--line)}
+.editorial-heading{border-top:3px solid var(--p);padding-top:12px}
+.footer-inner{padding-block:26px;min-height:150px;align-items:center}
+.footer-brand b{font:800 21px Inter;color:#fff}
+.social-block{display:flex;flex-direction:column;align-items:center;gap:12px}
+.social-block h2{margin:0;color:#fff;font-size:18px;font-weight:800}
+.social-icons{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.social-icon{width:42px;height:42px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff12;transition:.2s}
+.social-icon:hover{background:#fff;color:var(--p);transform:translateY(-3px)}
+.social-icon svg{width:21px;height:21px;fill:currentColor}
+.footer-inner>.copyright{width:100%;border-top:1px solid #ffffff2a;padding:12px 0;color:#ffffffaa;font-size:12px;text-align:center}
+@media(max-width:900px){
+ .header-slogan{font-size:20px}
+ .nav{gap:12px}
+ .nav a{font-size:13px}
+}
+@media(max-width:680px){
+ .header-inner{min-height:72px;display:flex;justify-content:space-between}
+ .header-slogan{display:none}
+ .footer-inner{gap:20px;justify-content:center}
+ .social-block{width:100%}
+ .social-icons{gap:9px}
+ .social-icon{width:39px;height:39px}
+ .social-block h2{font-size:16px}
+}
