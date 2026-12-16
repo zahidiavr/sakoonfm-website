@@ -224,3 +224,20 @@ body{font-size:18px}
  .brand-logo{width:58px;height:58px}
  .footer-logo{width:76px;height:76px}
 }
+
+/* Larger official SAKOON FM logo and updated station identity */
+.brand-logo{width:104px;height:104px;object-fit:contain;object-position:center}
+.footer-logo{width:116px;height:116px;object-fit:contain}
+.top-inner>span{font-size:15px;font-weight:700;letter-spacing:0}
+.header-slogan{font-size:clamp(20px,1.9vw,27px);max-width:390px;white-space:normal;text-align:left}
+@media(max-width:900px){
+  .brand-logo{width:88px;height:88px}
+  .footer-logo{width:100px;height:100px}
+  .top-inner>span{font-size:14px}
+}
+@media(max-width:680px){
+  .brand-logo{width:76px;height:76px}
+  .footer-logo{width:90px;height:90px}
+  .top-inner>span{font-size:12px;max-width:65%;line-height:1.5}
+  .header-slogan{display:none}
+}
