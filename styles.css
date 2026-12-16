@@ -140,3 +140,38 @@ body.english-mode .nav-live i{margin-left:5px;margin-right:0}
 body.english-mode .floating-radio-text{text-align:left}
 body.english-mode .live-inner>span{margin-left:auto;margin-right:0}
 @media(max-width:680px){.langs button{font-size:12px;padding:3px 5px}}
+
+/* Editorial sections: world events above video, sports below video */
+.editorial-section{padding-block:52px 58px;border-top:1px solid var(--line)}
+.editorial-heading{margin-bottom:24px;padding-top:4px}
+.editorial-heading h2{font-size:30px!important;line-height:1.55;margin:2px 0 4px}
+.editorial-heading p{font-size:16px!important;line-height:1.9}
+.editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.editorial-grid .card{min-width:0}
+.editorial-grid .photo{height:235px;cursor:default}
+.editorial-grid .card-body{padding:18px 20px 21px}
+.editorial-grid .card-body small{font-size:15px}
+.editorial-grid .card-body h3{font-size:21px;line-height:1.75;margin:7px 0 9px}
+.editorial-grid .card-body p{font-size:17px;line-height:1.95;color:var(--muted);margin:0}
+.sports-section{border-top:1px solid var(--line);margin-top:0}
+.video-section{margin-bottom:0}
+@media(max-width:900px){
+  .editorial-grid{gap:16px}
+  .editorial-grid .photo{height:190px}
+  .editorial-grid .card-body h3{font-size:19px}
+}
+@media(max-width:680px){
+  .editorial-section{padding-block:36px 42px}
+  .editorial-grid{grid-template-columns:1fr;gap:18px}
+  .editorial-grid .photo{height:220px}
+  .editorial-heading h2{font-size:27px!important}
+  .editorial-heading p{font-size:15px!important}
+  .editorial-grid .card-body h3{font-size:20px}
+  .editorial-grid .card-body p{font-size:16px}
+}
+/* Consistent readable typography across all language versions */
+body{font-size:18px}
+.section-head h2,.video-heading h2{font-size:30px;line-height:1.55}
+.card-body h3{font-size:20px;line-height:1.8}
+.card-body p{font-size:16px;line-height:1.95}
+.more{font-size:16px}
