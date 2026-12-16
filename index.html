@@ -2,14 +2,14 @@
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SAKOON FM — تازه خبرونه، افغانستان، سیمه، نړۍ، لوبې، ویډیويي خبرونه او ژوندۍ راډیو">
+<meta name="description" content="SAKOON FM — News, reports, video and live radio in Pashto, Dari and English">
 <title>SAKOON FM | سکون د بدلون په لور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
-<div class="topline"><div class="container top-inner"><span>سکون د بدلون په لور</span><div class="langs"><button class="active">پښتو</button><button>دری</button><button>English</button></div></div></div>
+<div class="topline"><div class="container top-inner"><span>سکون د بدلون په لور</span><div class="langs" aria-label="ژبه وټاکئ"><button type="button" class="active" data-lang="ps" aria-pressed="true">پښتو</button><button type="button" data-lang="fa" aria-pressed="false">دری</button><button type="button" data-lang="en" aria-pressed="false">English</button></div></div></div>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="#"><span class="brand-icon">S</span><span><b>SAKOON FM</b><small>سکون د بدلون په لور</small></span></a>
 <button class="menu-toggle" aria-label="مېنو">☰</button>
@@ -67,14 +67,15 @@
       <div><span class="kicker">له سکون سره وګورئ</span><h2>ویډیويي راپورونه</h2></div>
       <a href="https://www.youtube.com/playlist?list=PLCgt_yb3t1WmD-Vy0HjtQCfG8Eon_9uuk" target="_blank" rel="noopener">ټولې ویډیوګانې په یوټیوب کې وګورئ ↗</a>
     </div>
-    <div class="youtube-player-wrap">
+    <div class="youtube-player-wrap" style="display:block;position:relative;width:100%;max-width:1140px;min-width:0;height:auto;aspect-ratio:16/9;margin:0 auto 18px;overflow:hidden;background:#111;border-radius:10px;">
       <iframe
         src="https://www.youtube-nocookie.com/embed/videoseries?list=PLCgt_yb3t1WmD-Vy0HjtQCfG8Eon_9uuk"
-        title="د SAKOON FM ویډیويي راپورونه"
+        title="د SAKOON FM ټول ویډیويي راپورونه"
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
+        allowfullscreen
+        style="position:absolute;display:block;top:0;left:0;width:100%;height:100%;min-width:100%;min-height:100%;border:0;"></iframe>
     </div>
     <p class="youtube-note">دلته به د سکون راډیو د همدې Playlist ویډیوګانې ښکاره شي. د ویډیو د بدلولو لپاره د پلیر له لست څخه بله ویډیو وټاکئ.</p>
   </div>
@@ -92,5 +93,5 @@
   <button id="floating-play" aria-label="ژوندۍ راډیو چالانول">▶</button>
 </aside>
 <footer><div class="container footer-inner"><b>SAKOON FM</b><span>خپلواکې رسنۍ، د خلکو غږ.</span><a href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener">YouTube</a><small>© <span id="year"></span> SAKOON FM</small></div></footer>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=8"></script>
 </body></html>
