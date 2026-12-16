@@ -117,3 +117,26 @@ body{font-size:18px}
   .card-body p,.program-grid p{font-size:15px}
   .youtube-note{font-size:13px}
 }
+
+/* Force the YouTube playlist to display as a full-width feature, not a 300px default iframe */
+.video-section .container{width:min(1240px,calc(100% - 44px));max-width:1240px;margin-left:auto;margin-right:auto}
+.video-section .youtube-player-wrap{display:block!important;position:relative!important;width:100%!important;max-width:1140px!important;min-width:0!important;height:auto!important;aspect-ratio:16/9!important;margin:0 auto 18px!important;overflow:hidden!important;background:#111!important}
+.video-section .youtube-player-wrap iframe{position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;border:0!important}
+.video-section .youtube-note{max-width:1140px;margin:12px auto 0;font-size:16px;line-height:1.9}
+@media(max-width:680px){.video-section .container{width:calc(100% - 24px)}.video-section .youtube-player-wrap{width:100%!important;aspect-ratio:16/9!important}}
+
+/* Language switcher and language direction */
+.langs button{font-size:14px;padding:4px 7px;border-radius:4px}
+.langs button.active{background:#ffffff24;text-decoration:none}
+body.english-mode{font-family:Inter,Arial,sans-serif;line-height:1.65}
+body.english-mode .nav a,body.english-mode .section-head h2,body.english-mode .card-body h3,
+body.english-mode .video-heading h2,body.english-mode .program-grid h3,
+body.english-mode .hero-caption h1,body.english-mode .slide-copy h1{font-family:Inter,Arial,sans-serif}
+body.english-mode .hero-caption,body.english-mode .slide-copy,body.english-mode .card-body,
+body.english-mode .section-head,body.english-mode .video-info,body.english-mode .program-grid article,
+body.english-mode .modal-content{text-align:left}
+body.english-mode .slide-copy{left:clamp(25px,7vw,100px);right:clamp(25px,7vw,100px)}
+body.english-mode .nav-live i{margin-left:5px;margin-right:0}
+body.english-mode .floating-radio-text{text-align:left}
+body.english-mode .live-inner>span{margin-left:auto;margin-right:0}
+@media(max-width:680px){.langs button{font-size:12px;padding:3px 5px}}
