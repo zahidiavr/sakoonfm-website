@@ -1,29 +1,81 @@
-const audio=document.querySelector("#radio-audio");
-const play=document.querySelector("#play-button");
-const statusText=document.querySelector("#radio-status");
-play.addEventListener("click",async()=>{
-  if(audio.paused){
-    statusText.textContent="نښلول کېږي...";
-    try{await audio.play();play.textContent="Ⅱ";statusText.textContent="ژوندۍ خپرونه روانه ده";}
-    catch(error){statusText.textContent="اوس مهال د راډیو غږ نه چلېږي؛ لږ وروسته هڅه وکړئ.";}
-  }else{audio.pause();play.textContent="▶";statusText.textContent="راډیو درول شوې ده";}
-});
-const menuButton=document.querySelector(".menu-toggle");
-const nav=document.querySelector(".main-nav");
-menuButton.addEventListener("click",()=>{
-  const opened=nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded",String(opened));
-});
-document.querySelector("#year").textContent=new Date().getFullYear();
 
-// ژبنی انتخاب: د بشپړې درې ژبنۍ ژباړې متنونه به د محتوا د چمتو کېدو پر مهال ورزیات شي.
-document.querySelectorAll("[data-lang]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll("[data-lang]").forEach(item=>item.classList.remove("active"));
-    button.classList.add("active");
-    const language=button.dataset.lang;
-    document.documentElement.lang=language;
-    document.documentElement.dir=language==="en"?"ltr":"rtl";
-    statusText.textContent=language==="en"?"Live radio is ready":language==="fa"?"رادیو زنده آماده است":"د اورېدو لپاره Play کېکاږئ";
+document.addEventListener("DOMContentLoaded", () => {
+  // Mobile navigation
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".main-nav");
+
+  if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+  }
+
+  // Live radio player
+  const audio = document.getElementById("radio-audio");
+  const playButton = document.getElementById("play-button");
+  const status = document.getElementById("radio-status");
+
+  if (audio && playButton) {
+    playButton.addEventListener("click", async () => {
+      if (audio.paused) {
+        status.textContent = "راډیو نښلول کېږي...";
+        try {
+          await audio.play();
+          playButton.textContent = "Ⅱ";
+          playButton.setAttribute("aria-label", "راډیو درول");
+          status.textContent = "راډیو ژوندۍ ده — ښه اورېدنه!";
+        } catch (error) {
+          status.textContent = "راډیو ونه چلېده؛ د انټرنېټ اتصال وګورئ.";
+          playButton.textContent = "▶";
+        }
+      } else {
+        audio.pause();
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "راډیو چالانول");
+        status.textContent = "راډیو بنده ده.";
+      }
+    });
+
+    audio.addEventListener("playing", () => {
+      status.textContent = "راډیو ژوندۍ ده — ښه اورېدنه!";
+    });
+
+    audio.addEventListener("error", () => {
+      status.textContent = "د راډیو په اتصال کې ستونزه ده.";
+      playButton.textContent = "▶";
+    });
+  }
+
+  // Footer year
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Language selector — current page is Pashto.
+  const languageButtons = document.querySelectorAll("[data-lang]");
+  languageButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const language = button.dataset.lang;
+      languageButtons.forEach(item => item.classList.toggle("active", item === button));
+
+      if (language === "ps") {
+        document.documentElement.lang = "ps";
+        document.documentElement.dir = "rtl";
+        alert("پښتو ژبه فعاله ده.");
+      } else if (language === "fa") {
+        alert("نسخه دری به زودی آماده می‌شود.");
+      } else if (language === "en") {
+        alert("The English version is coming soon.");
+      }
+    });
   });
 });
