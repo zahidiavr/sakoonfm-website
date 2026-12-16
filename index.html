@@ -18,9 +18,38 @@
 </nav>
 </div></header>
 <main>
-<section class="lead container">
-<div class="lead-image"><img src="https://static.dw.com/image/63943716_605.jpg" alt="د کابل ښار او شاوخوا غرونه"><span>کابل، افغانستان</span></div>
-<div class="lead-caption"><span class="kicker">د سکون ځانګړی راپور</span><h1>د افغانستان او نړۍ تازه خبرونه، راپورونه او شننې</h1><p>د خلکو غږ، د سیمو کیسې او د مهمو پېښو کره پوښښ؛ له سکون FM سره د افغانستان او نړۍ له حاله خبر اوسئ.</p><button data-article="lead">بشپړ خبر ولولئ ←</button></div>
+<section class="hero-slider container" aria-label="ځانګړي خبرونه">
+<div class="slides" id="hero-slides">
+  <article class="hero-slide active" data-slide="0">
+    <img src="https://static.dw.com/image/63943716_605.jpg" alt="د کابل ښار او شاوخوا غرونه">
+    <div class="slide-shade"></div>
+    <div class="slide-copy"><span class="slide-tag">کابل · افغانستان</span><h1>د افغانستان له پلازمېنې تازه انځوریز راپورونه</h1><p>د کابل او د هېواد د نورو سیمو له مهمو پېښو خبر شئ.</p><button data-article="lead">بشپړ خبر ولولئ ←</button></div>
+  </article>
+  <article class="hero-slide" data-slide="1">
+    <img src="https://c2.staticflickr.com/8/7353/11177318405_04c2bdcc9e_b.jpg" alt="د بامیان بند امیر ښکلی طبیعي منظر">
+    <div class="slide-shade"></div>
+    <div class="slide-copy"><span class="slide-tag">بامیان · افغانستان</span><h1>بند امیر؛ د افغانستان طبیعي ښکلا</h1><p>د افغانستان د طبیعي سیمو، خلکو او کلتور کیسې.</p><button data-article="bamyan">بشپړ خبر ولولئ ←</button></div>
+  </article>
+  <article class="hero-slide" data-slide="2">
+    <img src="https://d36tnp772eyphs.cloudfront.net/blogs/1/2019/01/Blue-Mosque-in-Afghanistan.jpg" alt="د مزار شریف تاریخي روضه">
+    <div class="slide-shade"></div>
+    <div class="slide-copy"><span class="slide-tag">بلخ · مزار شریف</span><h1>د افغانستان تاریخي ښارونه او کلتوري میراث</h1><p>د تاریخي ځایونو او د خلکو د ژوند انځوریزې کیسې.</p><button data-article="mazar">بشپړ خبر ولولئ ←</button></div>
+  </article>
+  <article class="hero-slide" data-slide="3">
+    <img src="https://gdb.voanews.com/efabb082-2e2b-471f-aa60-8f928b370087_w1080_r0_s.jpg" alt="د ننګرهار شنې سیمې">
+    <div class="slide-shade"></div>
+    <div class="slide-copy"><span class="slide-tag">ننګرهار · افغانستان</span><h1>د افغانستان له ختیځ څخه تازه راپورونه</h1><p>د سیمې خبرونه، ټولنیزې موضوعګانې او د خلکو غږ.</p><button data-article="nangarhar">بشپړ خبر ولولئ ←</button></div>
+  </article>
+</div>
+<button class="slider-arrow prev" id="slide-prev" aria-label="مخکینی خبر">‹</button>
+<button class="slider-arrow next" id="slide-next" aria-label="راتلونکی خبر">›</button>
+<div class="slider-dots" id="slider-dots" aria-label="د خبرونو ټاکل">
+  <button class="active" data-go-slide="0" aria-label="لومړی خبر"></button>
+  <button data-go-slide="1" aria-label="دوهم خبر"></button>
+  <button data-go-slide="2" aria-label="درېیم خبر"></button>
+  <button data-go-slide="3" aria-label="څلورم خبر"></button>
+</div>
+<div class="slider-progress"><span id="slider-progress"></span></div>
 </section>
 <section class="livebar" id="live"><div class="container live-inner"><div><b>SAKOON FM ژوندۍ راډیو</b><small>له موږ سره واوسئ</small></div><button id="play-button">▶</button><span id="radio-status">د اورېدو لپاره Play کېکاږئ</span><audio id="radio-audio" preload="none" src="https://a4.asurahosting.com:8580/radio.mp3"></audio></div></section>
 <section class="section container" id="latest"><div class="section-head"><div><span class="kicker">له سکون سره</span><h2>تازه خبرونه</h2><p>د افغانستان او نړۍ وروستي خبرونه او انځوریز راپورونه</p></div></div>
@@ -32,7 +61,19 @@
 <article class="card" id="world"><button class="photo" data-article="herat"><img src="https://www.viaggitribali.it/sites/default/files/images/2024/07/viaggio-afghanistan-viaggitribali-moschea-blu.jpg" alt="هرات" loading="lazy"><span>هرات</span></button><div class="card-body"><small>افغانستان · هرات</small><h3>هرات؛ د هنر او معمارۍ تاریخي ښار</h3><button class="more" data-article="herat">بشپړ خبر ولولئ ←</button></div></article>
 <article class="card" id="sports"><button class="photo" data-article="kandahar"><img src="https://tourweek.ru/file/image?path=uploads%2Fgallery_media%2FwLjMMe7slUlGIE_9Mjv_Hv247g5lhiQV.jpg&s=1604154903d793ad4fd6b9b0d33381a7" alt="کندهار" loading="lazy"><span>کندهار</span></button><div class="card-body"><small>افغانستان · کندهار</small><h3>کندهار؛ د سوېل تاریخي او فرهنګي مرکز</h3><button class="more" data-article="kandahar">بشپړ خبر ولولئ ←</button></div></article>
 </div><p class="notice">یادونه: دا د ډیزاین لپاره نمونه‌ییز خبرونه دي. د خپرېدو مخکې باید حقیقي خبر، نېټه او سرچینه ورزیاته شي.</p></section>
-<section class="video-section" id="videos"><div class="container"><div class="section-head"><div><span class="kicker">له موږ سره وګورئ</span><h2>ویډیويي خبرونه</h2></div><a href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener">د SAKOON RADIO یوټیوب چینل ↗</a></div><a class="video-box" href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener"><span>▶</span><b>مرکې، راپورونه او ځانګړې خپرونې</b></a></div></section>
+<section class="video-section" id="videos">
+  <div class="container">
+    <div class="video-heading"><div><span class="kicker">له سکون سره وګورئ</span><h2>ویډیويي راپورونه</h2></div><a href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener">ټولې ویډیوګانې وګورئ ↗</a></div>
+    <div class="video-feature">
+      <a class="video-thumb" href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener" aria-label="د سکون ویډیويي راپورونه وګورئ">
+        <img src="video-preview.jpg" alt="د افغانستان او اروپا په اړه د سکون ویډیويي راپور">
+        <span class="video-play">▶</span>
+        <span class="video-duration">ویډیويي راپور</span>
+      </a>
+      <div class="video-info"><span class="video-label">ځانګړی ویډیويي راپور</span><h3>د سکون ویډیويي راپورونه او مرکې</h3><p>له افغانستان، سیمې او نړۍ څخه ویډیويي راپورونه، مرکې او د خلکو کیسې وګورئ.</p><a href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener">په یوټیوب کې ویډیو وګورئ ←</a></div>
+    </div>
+  </div>
+</section>
 <section class="programs container"><div class="section-head"><div><span class="kicker">واورئ</span><h2>راډیويي خپرونې</h2></div></div><div class="program-grid">
 <article><img src="https://static.dw.com/image/63943716_605.jpg" alt="د ورځې بحث" loading="lazy"><div><small>تحلیلي خپرونه</small><h3>د ورځې بحث</h3><p>د ورځې پر مهمو موضوعاتو خبرې او شننې.</p></div></article>
 <article><img src="https://gdb.voanews.com/efabb082-2e2b-471f-aa60-8f928b370087_w1080_r0_s.jpg" alt="د خلکو غږ" loading="lazy"><div><small>ټولنیزه خپرونه</small><h3>د خلکو غږ</h3><p>د خلکو کیسې، نظرونه او ټولنیزې مسئلې.</p></div></article>
@@ -40,6 +81,11 @@
 </div></section>
 </main>
 <div class="modal" id="article-modal" aria-hidden="true"><div class="backdrop" data-close></div><section class="modal-panel" role="dialog" aria-modal="true"><button class="close" data-close>×</button><img id="modal-image" alt=""><div class="modal-content"><small id="modal-category"></small><h2 id="modal-title"></h2><p id="modal-text"></p><em>یادونه: دا نمونه‌ییز متن دی؛ د حقیقي خبر متن، نېټه او سرچینه باید ورزیاته شي.</em></div></section></div>
+<aside class="floating-radio" id="floating-radio" aria-label="ژوندۍ راډیو">
+  <span class="floating-live-dot"></span>
+  <div class="floating-radio-text"><b>ژوندۍ راډیو</b><small>Live Radio · رادیو زنده</small></div>
+  <button id="floating-play" aria-label="ژوندۍ راډیو چالانول">▶</button>
+</aside>
 <footer><div class="container footer-inner"><b>SAKOON FM</b><span>خپلواکې رسنۍ، د خلکو غږ.</span><a href="https://www.youtube.com/@sakoonradio" target="_blank" rel="noopener">YouTube</a><small>© <span id="year"></span> SAKOON FM</small></div></footer>
 <script src="app.js?v=4"></script>
 </body></html>

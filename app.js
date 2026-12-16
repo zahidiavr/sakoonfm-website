@@ -1,6 +1,39 @@
 document.addEventListener("DOMContentLoaded",()=>{
 const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");
 if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.textContent="☰"}))}
+// Featured news carousel: rotates every five seconds, with manual controls.
+const slides=[...document.querySelectorAll(".hero-slide")];
+const dots=[...document.querySelectorAll("[data-go-slide]")];
+const progress=document.getElementById("slider-progress");
+const slider=document.querySelector(".hero-slider");
+let currentSlide=0, slideTimer=null, progressTimer=null, progressStart=0;
+const slideDuration=5000;
+function showSlide(index){
+  if(!slides.length)return;
+  currentSlide=(index+slides.length)%slides.length;
+  slides.forEach((slide,i)=>slide.classList.toggle("active",i===currentSlide));
+  dots.forEach((dot,i)=>dot.classList.toggle("active",i===currentSlide));
+  if(progress)progress.style.width="0%";
+  progressStart=Date.now();
+}
+function stopCarousel(){clearInterval(slideTimer);clearInterval(progressTimer)}
+function startCarousel(){
+  stopCarousel();
+  if(slides.length<2)return;
+  progressStart=Date.now();
+  progressTimer=setInterval(()=>{if(progress)progress.style.width=Math.min(100,((Date.now()-progressStart)/slideDuration)*100)+"%"},50);
+  slideTimer=setInterval(()=>showSlide(currentSlide+1),slideDuration);
+}
+if(slides.length){
+  document.getElementById("slide-prev")?.addEventListener("click",()=>{showSlide(currentSlide-1);startCarousel()});
+  document.getElementById("slide-next")?.addEventListener("click",()=>{showSlide(currentSlide+1);startCarousel()});
+  dots.forEach(dot=>dot.addEventListener("click",()=>{showSlide(Number(dot.dataset.goSlide));startCarousel()}));
+  slider?.addEventListener("mouseenter",stopCarousel);
+  slider?.addEventListener("mouseleave",startCarousel);
+  slider?.addEventListener("focusin",stopCarousel);
+  slider?.addEventListener("focusout",startCarousel);
+  showSlide(0);startCarousel();
+}
 const stories={
 lead:{title:"د افغانستان او نړۍ تازه خبرونه، راپورونه او شننې",category:"ځانګړی راپور",image:"https://static.dw.com/image/63943716_605.jpg",text:"دا د مخکیني ځانګړي خبر نمونه‌ییز متن دی. دلته د خبر بشپړ متن، د پېښې ځای، نېټه، د راپور سرچینې او د خبریال نوم ولیکئ. د خپرېدو مخکې ټول معلومات له باوري سرچینو تایید کړئ."},
 kabul:{title:"د کابل ښار؛ د ژوند او بدلونونو انځور",category:"افغانستان · کابل",image:"https://static.dw.com/image/63943716_605.jpg",text:"کابل د افغانستان پلازمېنه او د هېواد مهم سیاسي، اقتصادي او کلتوري مرکز دی. دا د مقالې نمونه ده؛ د حقیقي راپور جزئیات، د خلکو نظرونه، نېټه او سرچینې باید ورزیاتې شي."},
@@ -15,7 +48,13 @@ document.querySelectorAll("[data-article]").forEach(btn=>btn.addEventListener("c
 function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.querySelectorAll("[data-close]").forEach(x=>x.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close()});
 const audio=document.getElementById("radio-audio"),play=document.getElementById("play-button"),status=document.getElementById("radio-status");
-play.addEventListener("click",async()=>{if(audio.paused){status.textContent="راډیو نښلول کېږي...";try{await audio.play();play.textContent="Ⅱ";status.textContent="راډیو ژوندۍ ده — ښه اورېدنه!"}catch{status.textContent="راډیو ونه چلېده؛ انټرنېټ وګورئ"}}else{audio.pause();play.textContent="▶";status.textContent="راډیو بنده ده."}});
+const floatingPlay=document.getElementById("floating-play");
+function syncRadioButtons(playing){if(play)play.textContent=playing?"Ⅱ":"▶";if(floatingPlay)floatingPlay.textContent=playing?"Ⅱ":"▶";}
+floatingPlay?.addEventListener("click",async()=>{if(audio.paused){try{await audio.play();syncRadioButtons(true);if(status)status.textContent="راډیو ژوندۍ ده — ښه اورېدنه!"}catch{if(status)status.textContent="راډیو ونه چلېده؛ انټرنېټ وګورئ"}}else{audio.pause();syncRadioButtons(false);if(status)status.textContent="راډیو بنده ده."}});
+audio.addEventListener("play",()=>syncRadioButtons(true));
+audio.addEventListener("pause",()=>syncRadioButtons(false));
+
+play.addEventListener("click",async()=>{if(audio.paused){status.textContent="راډیو نښلول کېږي...";try{await audio.play();syncRadioButtons(true);status.textContent="راډیو ژوندۍ ده — ښه اورېدنه!"}catch{status.textContent="راډیو ونه چلېده؛ انټرنېټ وګورئ"}}else{audio.pause();syncRadioButtons(false);status.textContent="راډیو بنده ده."}});
 audio.addEventListener("error",()=>{status.textContent="د راډیو په اتصال کې ستونزه ده";play.textContent="▶"});
 document.getElementById("year").textContent=new Date().getFullYear();
 });
