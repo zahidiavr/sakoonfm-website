@@ -81,3 +81,10 @@ body{font-size:17px}
   .floating-radio{left:10px;bottom:10px;gap:8px;padding:7px 9px 7px 7px}
   .floating-radio button{width:36px;height:36px}
 }
+
+/* Header navigation aligned on the right beside the SAKOON FM brand */
+@media(min-width:681px){
+  .header-inner{justify-content:flex-start;gap:clamp(22px,3vw,48px)}
+  .nav{margin-right:0;margin-left:0;justify-content:flex-start;gap:clamp(14px,1.8vw,25px)}
+}
+.video-heading>a,.video-info>a{font-size:16px}
