@@ -1,14 +1,26 @@
-# SAKOON FM website starter
-This is the first responsive visual prototype for SAKOON FM.
+# SAKOON FM website redesign
 
-Included:
-- Responsive homepage layout
-- White, purple (#85005B), pink (#C21878) and dark text palette
-- Hero story, latest news cards, categories, video area and footer
-- Basic Pashto / Dari / English language switch for the main hero content
-- Live radio player connected to the supplied stream URL
+دا د SAKOON FM د ویب‌سایټ نوې مخکینۍ (static frontend) نسخه ده.
 
-Important: the news cards are demonstration content only. This package is not yet connected to a database or secure publishing dashboard. The next phase is to build the PHP/MySQL admin system, multilingual post management, categories and image uploads.
+## د نصبولو طریقه
+1. ZIP فایل Extract کړئ.
+2. د `index.html`، `styles.css` او `app.js` درې واړه فایلونه د GitHub Repository اصلي برخه ته Upload کړئ.
+3. که GitHub د Replace پوښتنه وکړي، د پخوانیو فایلونو د بیک اپ تر اخیستو وروسته یې Replace کړئ.
+4. Commit changes وکړئ.
+5. GitHub Pages ته څو شېبې وخت ورکړئ، بیا ویب‌سایټ تازه کړئ.
 
-Preview: open index.html in a modern browser.
-Do not upload over the current live website yet. Test in a separate folder or subdomain first.
+## څه پکې شته؟
+- د SAKOON ارغواني او ګلابي رنګونه
+- لوی Hero خبر/انځور ځای
+- شپږ خبرونو کارتونه
+- د SAKOON RADIO یوټیوب چینل لینک
+- د ویډیوګانو برخه (اوس مهال د چینل لینکونه؛ د اتومات وروستیو ویډیوګانو لپاره Playlist ID/API ته اړتیا ده)
+- درې راډیويي خپرونې
+- ژوندۍ راډیو د Azura stream له لارې
+- د موبایل لپاره Responsive ډیزاین
+
+## مهمې یادونې
+- د خبرونو انځورونه او متنونه اوس د نمونې لپاره دي، حقیقي خبرونه نه دي.
+- د یوټیوب د وروستیو ویډیوګانو اتومات ښودلو لپاره د چینل د Uploads Playlist ID یا مشخص ویډیو IDs ورزیات کړئ.
+- دا نسخه لا Database یا خوندي Admin Panel نه لري. د خبرونو د خوندي مدیریت لپاره PHP/MySQL یا بل backend او hosting ته اړتیا ده؛ GitHub Pages یوازې static فایلونه چلوي.
+- د بشپړې پښتو/دري/انګلیسي ژباړې لپاره د هرې برخې متنونه باید جلا برابر او د ژبې switcher سره وتړل شي.

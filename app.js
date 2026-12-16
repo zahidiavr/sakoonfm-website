@@ -1,1 +1,29 @@
-const audio=document.querySelector('#audio'),play=document.querySelector('#play'),status=document.querySelector('#status');play.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();play.textContent='Ⅱ';status.textContent='LIVE';}catch(e){status.textContent='Stream not available right now';}}else{audio.pause();play.textContent='▶';status.textContent='Paused';}});document.querySelector('.toggle').addEventListener('click',()=>document.querySelector('nav').classList.toggle('open'));document.querySelector('#year').textContent=new Date().getFullYear();const copy={ps:{dir:'rtl',hero:'له افغانستان او نړۍ څخه تازه خبرونه، راپورونه او شننې',intro:'د مهمو پېښو کره او پر وخت پوښښ؛ د خلکو غږ، د ټولنې کیسې او خپلواکه رسنیزه ژمنتیا.',latestNav:'تازه خبرونه'},fa:{dir:'rtl',hero:'تازه‌ترین خبرها، گزارش‌ها و تحلیل‌ها از افغانستان و جهان',intro:'پوشش دقیق و به‌موقع رویدادهای مهم؛ صدای مردم و روایت‌های جامعه.',latestNav:'تازه‌ها'},en:{dir:'ltr',hero:'Latest news, reports and analysis from Afghanistan and the world',intro:'Timely coverage of important events, community stories and independent journalism.',latestNav:'Latest'}};document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{let c=copy[b.dataset.lang];document.documentElement.lang=b.dataset.lang;document.documentElement.dir=c.dir;document.querySelector('[data-i=hero]').textContent=c.hero;document.querySelector('[data-i=intro]').textContent=c.intro;document.querySelector('[data-i=latestNav]').textContent=c.latestNav;}));
+const audio=document.querySelector("#radio-audio");
+const play=document.querySelector("#play-button");
+const statusText=document.querySelector("#radio-status");
+play.addEventListener("click",async()=>{
+  if(audio.paused){
+    statusText.textContent="نښلول کېږي...";
+    try{await audio.play();play.textContent="Ⅱ";statusText.textContent="ژوندۍ خپرونه روانه ده";}
+    catch(error){statusText.textContent="اوس مهال د راډیو غږ نه چلېږي؛ لږ وروسته هڅه وکړئ.";}
+  }else{audio.pause();play.textContent="▶";statusText.textContent="راډیو درول شوې ده";}
+});
+const menuButton=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".main-nav");
+menuButton.addEventListener("click",()=>{
+  const opened=nav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(opened));
+});
+document.querySelector("#year").textContent=new Date().getFullYear();
+
+// ژبنی انتخاب: د بشپړې درې ژبنۍ ژباړې متنونه به د محتوا د چمتو کېدو پر مهال ورزیات شي.
+document.querySelectorAll("[data-lang]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("[data-lang]").forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+    const language=button.dataset.lang;
+    document.documentElement.lang=language;
+    document.documentElement.dir=language==="en"?"ltr":"rtl";
+    statusText.textContent=language==="en"?"Live radio is ready":language==="fa"?"رادیو زنده آماده است":"د اورېدو لپاره Play کېکاږئ";
+  });
+});
